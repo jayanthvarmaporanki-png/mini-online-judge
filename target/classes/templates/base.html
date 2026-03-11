@@ -1,0 +1,32 @@
+<!-- src/main/resources/templates/base.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Java Mini Online Judge</title>
+    <link
+      rel="stylesheet"
+      th:href="@{/style.css(v=${T(java.lang.System).currentTimeMillis()})}"
+    />
+  </head>
+  <body>
+    <div th:fragment="layout(content)">
+      <header class="navbar">
+        <a class="brand" th:href="@{/}">
+          <span class="brand-badge">OJ</span>
+          <span>Mini Online Judge</span>
+        </a>
+        <nav class="navlinks">
+          <a th:href="@{/}">Problems</a>
+          <a th:href="@{/leaderboard}">Leaderboard</a>
+        </nav>
+      </header>
+
+      <main class="container">
+        <div th:replace="${content}"></div>
+      </main>
+    </div>
+
+    <footer class="footer">Built with Spring Boot + Thymeleaf</footer>
+  </body>
+</html>

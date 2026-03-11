@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section>
+    <h1>Leaderboard</h1>
+    <p>Every time you fully solve a problem, a new entry is added here.</p>
+
+    {% if not leaderboard %}
+      <p class="muted">No submissions yet. Be the first to solve a problem!</p>
+    {% else %}
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Problem</th>
+            <th>Solved At (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in leaderboard %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ entry.username }}</td>
+              <td>{{ entry.problem_title }}</td>
+              <td>{{ entry.timestamp }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+{% endblock %}
+

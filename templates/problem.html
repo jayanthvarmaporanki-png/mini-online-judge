@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section>
+    <h1>{{ problem.title }}</h1>
+    <p class="muted">Difficulty: {{ problem.difficulty }}</p>
+    <p>{{ problem.description }}</p>
+
+    <h2>Function Signature</h2>
+    <pre class="signature">def {{ problem.function_name }}(...):</pre>
+
+    <h2>Submit Solution</h2>
+    <form method="post" class="code-form">
+      <label for="username">Your name (for leaderboard)</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="e.g. Jayan"
+        value="{{ username }}"
+      />
+
+      <label for="code">Python code</label>
+      <textarea id="code" name="code" rows="18" spellcheck="false">{{ user_code }}</textarea>
+
+      <button type="submit" class="btn primary">Run &amp; Submit</button>
+    </form>
+
+    {% if result %}
+      <h2>Results</h2>
+      {% if result.error %}
+        <div class="error-box">
+          <strong>Error while running your code:</strong>
+          <pre>{{ result.error }}</pre>
+        </div>
+      {% endif %}
+
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th>Input</th>
+            <th>Expected</th>
+            <th>Got</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in result.details %}
+            <tr class="{{ 'pass' if d.passed else 'fail' }}">
+              <td>#{{ d.id }}</td>
+              <td><pre>{{ d.input | tojson }}</pre></td>
+              <td><pre>{{ d.expected | tojson }}</pre></td>
+              <td><pre>{{ d.got | tojson }}</pre></td>
+              <td>
+                {% if d.passed %}
+                  ✅ Passed
+                {% else %}
+                  ❌ Failed
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+{% endblock %}
+

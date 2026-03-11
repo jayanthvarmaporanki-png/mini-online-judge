@@ -1,0 +1,246 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #050816;
+  color: #e5e7eb;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.navbar nav a {
+  margin-left: 1rem;
+  font-size: 0.95rem;
+  color: #cbd5f5;
+}
+
+.navbar nav a:hover {
+  color: #60a5fa;
+}
+
+.container {
+  max-width: 960px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1.25rem;
+}
+
+h1,
+h2,
+h3 {
+  color: #f9fafb;
+}
+
+h1 {
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.muted {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.footer {
+  padding: 1rem 1.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.problems-table,
+.leaderboard-table,
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+table thead {
+  background: rgba(30, 64, 175, 0.7);
+}
+
+table th,
+table td {
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(96, 165, 250, 0.6);
+  color: #bfdbfe;
+  background: rgba(15, 23, 42, 0.9);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  border-color: transparent;
+  color: #f9fafb;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(129, 140, 248, 0.9);
+}
+
+.btn.primary:hover {
+  background: linear-gradient(to right, #1d4ed8, #6d28d9);
+}
+
+.code-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+input[type="text"] {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+}
+
+textarea {
+  width: 100%;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+  color: #e5e7eb;
+  resize: vertical;
+}
+
+.signature {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.flash-container {
+  margin-bottom: 1rem;
+}
+
+.flash {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.flash-success {
+  background: rgba(22, 163, 74, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #bbf7d0;
+}
+
+.flash-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+}
+
+.error-box {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: rgba(127, 29, 29, 0.4);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(248, 113, 113, 0.75);
+  font-size: 0.85rem;
+}
+
+.results-table tr.pass {
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.results-table tr.fail {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  table thead {
+    font-size: 0.8rem;
+  }
+
+  table th,
+  table td {
+    font-size: 0.8rem;
+  }
+}
+

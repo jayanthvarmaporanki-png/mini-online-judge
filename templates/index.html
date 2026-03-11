@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section>
+    <h1>Coding Problems</h1>
+    <p>Select a problem to solve in Python. Your code will be tested automatically.</p>
+
+    <table class="problems-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>Difficulty</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in problems %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.title }}</td>
+            <td>{{ p.difficulty }}</td>
+            <td>
+              <a class="btn" href="{{ url_for('problem_view', problem_id=p.id) }}">
+                Solve
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
+

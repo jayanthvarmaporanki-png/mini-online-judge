@@ -1,0 +1,42 @@
+<!-- src/main/resources/templates/index.html -->
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{base :: layout(~{::section})}"
+>
+  <section>
+    <div class="page-header">
+      <h2 class="page-title">Coding Problems</h2>
+      <p class="page-subtitle">Pick a problem and submit your Java solution. The judge will run tests automatically.</p>
+    </div>
+
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 70px">#</th>
+            <th>Title</th>
+            <th style="width: 140px">Difficulty</th>
+            <th style="width: 120px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${problems}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.title}"></td>
+            <td>
+              <span
+                class="badge"
+                th:classappend="${#strings.toLowerCase(p.difficulty)}"
+                th:text="${p.difficulty}"
+              ></span>
+            </td>
+            <td>
+              <a class="btn" th:href="@{'/problems/' + ${p.id}}">Solve</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</html>

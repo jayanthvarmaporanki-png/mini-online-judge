@@ -1,0 +1,34 @@
+<!-- src/main/resources/templates/leaderboard.html -->
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{base :: layout(~{::section})}"
+>
+  <section>
+    <div class="page-header">
+      <h2 class="page-title">Leaderboard</h2>
+      <p class="page-subtitle">Latest accepted submissions.</p>
+    </div>
+
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 70px">#</th>
+            <th>User</th>
+            <th>Problem</th>
+            <th style="width: 240px">Time (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="e,stat : ${leaderboard}">
+            <td th:text="${stat.index + 1}"></td>
+            <td th:text="${e.username}"></td>
+            <td th:text="${e.problemTitle}"></td>
+            <td th:text="${e.timestamp}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</html>

@@ -1,0 +1,16 @@
+
+[
+    {
+      "id": 1,
+      "slug": "two-sum",
+      "title": "Sum up to target",
+      "difficulty": "Easy",
+      "description": "Given an array nums and an integer target, return the sum of all numbers <= target.",
+      "functionName": "solve",
+      "starterCode": "public class Solution {\n    public static int solve(int[] nums, int target) {\n        // TODO\n        return 0;\n    }\n}\n",
+      "tests": [
+        { "input": { "nums": [1,2,3,4], "target": 2 }, "output": 3 },
+        { "input": { "nums": [5,5,5], "target": 5 }, "output": 15 }
+      ]
+    }
+  ]

@@ -1,0 +1,71 @@
+<!-- src/main/resources/templates/problem.html -->
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{base :: layout(~{::section})}"
+>
+  <section>
+    <div class="page-header">
+      <h2 class="page-title" th:text="${problem.title}"></h2>
+      <p class="page-subtitle" th:text="${problem.description}"></p>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <form class="form" th:action="@{'/problems/' + ${problem.id}}" method="post">
+          <div class="field">
+            <label>Your name (leaderboard)</label>
+            <input type="text" name="username" placeholder="e.g. Jayan" th:value="${username}" />
+          </div>
+
+          <div class="field">
+            <label>Java code (must define: <span style="font-family: var(--mono)">public class Solution</span>)</label>
+            <textarea name="code" spellcheck="false" th:text="${code}"></textarea>
+          </div>
+
+          <div class="code-actions">
+            <button class="btn primary" type="submit">Run &amp; Submit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top: 0">Results</h3>
+        <p class="page-subtitle" th:if="${result == null}">Run your solution to see test results here.</p>
+
+        <div th:if="${result != null}">
+          <div th:if="${result.error != null}">
+            <pre class="pre" th:text="${result.error}"></pre>
+          </div>
+
+          <table class="table" th:if="${result.details != null}">
+            <thead>
+              <tr>
+                <th style="width: 70px">Test</th>
+                <th>Input</th>
+                <th>Expected</th>
+                <th>Got</th>
+                <th style="width: 90px">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                th:each="t : ${result.details}"
+                th:classappend="${t.passed} ? 'row-pass' : 'row-fail'"
+              >
+                <td th:text="${t.id}"></td>
+                <td><pre class="pre" th:text="${t.input}"></pre></td>
+                <td><pre class="pre" th:text="${t.expected}"></pre></td>
+                <td><pre class="pre" th:text="${t.got}"></pre></td>
+                <td>
+                  <span th:if="${t.passed}" class="result-pass">PASS</span>
+                  <span th:unless="${t.passed}" class="result-fail">FAIL</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</html>

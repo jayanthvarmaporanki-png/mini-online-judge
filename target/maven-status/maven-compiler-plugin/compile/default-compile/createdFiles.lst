@@ -1,0 +1,13 @@
+com\example\judge\model\EvaluationResult.class
+com\example\judge\model\LeaderboardEntry.class
+com\example\judge\model\Problem.class
+com\example\judge\service\CodeEvaluator.class
+com\example\judge\service\CodeEvaluator$StringJavaFileObject.class
+com\example\judge\web\JudgeController.class
+com\example\judge\repo\ProblemRepository$1.class
+com\example\judge\repo\LeaderboardRepository.class
+com\example\judge\repo\ProblemRepository.class
+com\example\judge\OnlineJudgeApplication.class
+com\example\judge\repo\LeaderboardRepository$1.class
+com\example\judge\model\TestCase.class
+com\example\judge\model\TestResult.class
